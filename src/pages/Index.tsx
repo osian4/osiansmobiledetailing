@@ -31,7 +31,7 @@ const services = [
         items: [
           "Vacuum of seats, carpets, floor mats and boot",
           "Seat upholstery cleaning",
-          "Deep interior extraction of fabric seats and floor mats",
+          "Deep extraction of floor mats",
           "Thorough cleaning of all interior surfaces",
           "All cracks + crevices",
           "Floor mats cleaned",
@@ -55,7 +55,7 @@ const services = [
         items: [
           "Vacuum of seats, carpets, floor mats and boot",
           "Seat upholstery cleaning",
-          "Deep interior extraction of fabric seats and floor mats",
+          "Deep extraction of floor mats",
           "Thorough cleaning of all interior surfaces",
           "All cracks + crevices",
           "Floor mats cleaned",
