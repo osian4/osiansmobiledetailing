@@ -1,6 +1,6 @@
 import { Check, MapPin, Mail, Phone, Sparkles, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/osians-neon-badge-logo.png.asset.json";
 import heroCar from "@/assets/hero-gtr.jpg";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import abarthBefore from "@/assets/abarth_before.jpg";
@@ -120,7 +120,7 @@ export default function Index() {
       <header className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3">
           <a href="#top" className="flex items-center gap-3 justify-self-start">
-            <img src={logo} alt="Osian's Mobile Detailing" className="h-11 w-11 rounded-full" />
+            <img src={logo.url} alt="Osian's Mobile Detailing" className="h-11 w-11 rounded-full" />
             <span className="hidden font-display text-xl tracking-wider sm:block">
               OSIAN'S <span className="text-primary">MOBILE</span> DETAILING
             </span>
@@ -339,7 +339,7 @@ export default function Index() {
       {/* ABOUT */}
       <section id="about" className="border-y border-border bg-card/30 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
-          <img src={logo} alt="Osian's logo" className="mx-auto w-64 rounded-full lg:w-80" />
+          <img src={logo.url} alt="Osian's logo" className="mx-auto w-64 rounded-full lg:w-80" />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">About us</p>
             <h2 className="mt-3 font-display text-5xl tracking-tight">Passion in every panel</h2>
@@ -459,7 +459,7 @@ export default function Index() {
       {/* FOOTER */}
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6">
-          <img src={logo} alt="Osian's Mobile Detailing" className="h-12 w-12 rounded-full" />
+          <img src={logo.url} alt="Osian's Mobile Detailing" className="h-12 w-12 rounded-full" />
           <p>© {new Date().getFullYear()} Osian's Mobile Detailing · Telford, UK</p>
         </div>
       </footer>

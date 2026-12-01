@@ -25,7 +25,7 @@ function useBookingMeta() {
 }
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, CheckCircle2, Loader2, Upload, X } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/osians-neon-badge-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { estimate, formatPounds } from "@/lib/pricing";
 
@@ -200,7 +200,7 @@ export default function Book() {
       <header className="border-b border-border/40 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="Osian's Mobile Detailing" className="h-11 w-11 rounded-full" />
+            <img src={logo.url} alt="Osian's Mobile Detailing" className="h-11 w-11 rounded-full" />
             <span className="hidden font-display text-xl tracking-wider sm:block">
               OSIAN'S <span className="text-primary">MOBILE</span> DETAILING
             </span>
@@ -633,7 +633,7 @@ export default function Book() {
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6">
-          <img src={logo} alt="Osian's Mobile Detailing" className="h-12 w-12 rounded-full" />
+          <img src={logo.url} alt="Osian's Mobile Detailing" className="h-12 w-12 rounded-full" />
           <p>© {new Date().getFullYear()} Osian's Mobile Detailing · Telford, UK</p>
         </div>
       </footer>
