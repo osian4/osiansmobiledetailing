@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const BOOK_TITLE = "Get a Free Quote & Book Online | Osian's Mobile Detailing — Telford";
+const BOOK_TITLE = "Get a Free Quote & Book Online | Osian's Detailing — Telford";
 const BOOK_DESC =
   "Get a free quote for mobile car detailing in Telford. Choose your package, pick your preferred date, and book online in minutes.";
 
