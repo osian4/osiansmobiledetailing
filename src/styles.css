@@ -57,7 +57,21 @@
   --gradient-hero: linear-gradient(135deg, oklch(0.12 0 0) 0%, oklch(0.18 0.05 142) 100%);
   --shadow-glow: 0 0 40px oklch(0.72 0.22 142 / 0.35);
   --shadow-card: 0 20px 50px -10px oklch(0 0 0 / 0.7);
+  --consent-backdrop: oklch(0 0 0 / 0.8);
 }
+
+.consent-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--consent-backdrop);
+}
+.consent-panel { width: 100%; max-width: 32rem; max-height: 90dvh; overflow-y: auto; }
+.consent-policy-panel { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; }
+.privacy-page { padding-bottom: calc(3rem + var(--consent-panel-height, 0px)); }
 
 @layer base {
   * {

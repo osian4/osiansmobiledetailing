@@ -1,0 +1,16 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
+export default function Privacy() {
+  return <main className="privacy-page mx-auto max-w-3xl px-5 py-12">
+    <Button variant="link" asChild><Link to="/">← Back to Osian’s Detailing</Link></Button>
+    <h1 className="mt-6 text-4xl tracking-normal">Privacy & cookies</h1>
+    <div className="mt-8 space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <section><h2 className="mb-2 text-2xl text-foreground tracking-normal">Booking information</h2><p>Osian’s Detailing uses the contact details, vehicle information, location, photos and other information you submit to respond to enquiries and arrange your detailing service. Booking enquiries are delivered by our email provider, Resend. Please do not include sensitive personal information in your notes or photographs.</p></section>
+      <section><h2 className="mb-2 text-2xl text-foreground tracking-normal">Optional analytics</h2><p>Google Analytics measures page visits and browsing behaviour, including your device, approximate location and where you came from. It uses cookies such as _ga to distinguish browsers; these may last up to two years. In consent-required regions, including the UK, Google Analytics does not load until you accept analytics. Elsewhere it may load unless you reject or your browser sends Global Privacy Control. We do not enable advertising personalisation or send booking details to Google Analytics.</p><p className="mt-2">Google receives analytics information. Read <a className="text-primary underline" href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google’s privacy policy</a> for its handling of this information.</p></section>
+      <section><h2 className="mb-2 text-2xl text-foreground tracking-normal">Website hosting and visit counting</h2><p>When served through Lovable, the site counts page visits, time on page, performance and errors without analytics cookies or identifying you, even before a choice. Analytics acceptance also allows click measurement. Lovable hosting may set a strictly necessary cookie to keep your visit on the same website version. This cookie is not used for advertising.</p></section>
+      <section><h2 className="mb-2 text-2xl text-foreground tracking-normal">Your choices</h2><p>You can accept or reject optional analytics and change your answer at any time using Cookie settings at the bottom of every page. We save each answer and its time in your browser: acceptance lasts one year, and rejection is reviewed after 183 days. Rejection continues to block Google Analytics until you accept. Withdrawal stops further Google Analytics measurement and removes its accessible cookies; it does not erase data already received. A browser Global Privacy Control signal overrides acceptance.</p></section>
+      <section><h2 className="mb-2 text-2xl text-foreground tracking-normal">Contact</h2><p>For privacy questions or requests concerning your personal information, email <a className="break-all text-primary underline" href="mailto:osiansmobiledetailing@gmail.com">osiansmobiledetailing@gmail.com</a>.</p></section>
+    </div>
+  </main>;
+}

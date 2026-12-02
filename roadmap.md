@@ -1,4 +1,4 @@
 - [x] Remove visible gallery captions and update active Before/After label colours.
 - [x] Add Transformations navigation using the existing smooth anchor scrolling.
 - [x] Verify initial images, slider interactions, navigation and page layout.
-- [ ] Add supplied Google tag to homepage and booking page with consent controls and verify both pages.
+- [x] Add supplied Google Analytics tag with a consent banner, privacy page and permanent cookie settings; verify consent on both pages.

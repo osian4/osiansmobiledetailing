@@ -5,6 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Index from "./pages/Index";
 import Book from "./pages/Book";
 import NotFound from "./pages/NotFound";
+import Privacy from "./pages/Privacy";
+import CookieConsent from "./components/CookieConsent";
+import { startAnalyticsConsent } from "./lib/analytics";
 import "./styles.css";
 
 const queryClient = new QueryClient();
@@ -23,16 +26,21 @@ function ScrollToTop() {
   return null;
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+startAnalyticsConsent();
+const root = document.getElementById("root");
+if (!root) throw new Error("Website root is missing");
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ScrollToTop />
-        <Routes>
+        <div id="website-content"><Routes>
           <Route path="/" element={<Index />} />
           <Route path="/book" element={<Book />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+        </Routes></div>
+        <CookieConsent />
       </BrowserRouter>
     </QueryClientProvider>
   </React.StrictMode>,
