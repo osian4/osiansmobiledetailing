@@ -12,16 +12,18 @@ export default function CookieConsent() {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(false);
   const [analytics, setAnalytics] = useState(false);
+  const [advertising, setAdvertising] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const privacySignal = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 
   useEffect(() => {
     let active = true;
     const refresh = async () => {
-      const answerNeeded = await needsAnswer(["analytics"]);
+      const answerNeeded = await needsAnswer(["analytics", "advertising"]);
       if (active) {
         setOpen(answerNeeded);
         setAnalytics(readChoice("analytics") === "granted");
+        setAdvertising(readChoice("advertising") === "granted");
       }
     };
     void refresh();
@@ -63,15 +65,15 @@ export default function CookieConsent() {
     };
   }, [open, policy, settings]);
 
-  const save = (accept: boolean) => {
-    saveChoices({ analytics: accept ? "granted" : "denied" });
+  const save = (acceptAnalytics: boolean, acceptAdvertising = acceptAnalytics) => {
+    saveChoices({ analytics: acceptAnalytics ? "granted" : "denied", advertising: acceptAdvertising ? "granted" : "denied" });
     setOpen(false);
     setSettings(false);
   };
 
   return <>
     <div className="border-t border-border bg-background py-4 text-center text-sm">
-      <Button variant="link" onClick={() => { setAnalytics(readChoice("analytics") === "granted"); setSettings(true); setOpen(true); }}>Cookie settings</Button>
+      <Button variant="link" onClick={() => { setAnalytics(readChoice("analytics") === "granted"); setAdvertising(readChoice("advertising") === "granted"); setSettings(true); setOpen(true); }}>Cookie settings</Button>
       <Button variant="link" asChild><Link to="/privacy">Privacy policy</Link></Button>
     </div>
     {open && createPortal(
@@ -79,13 +81,14 @@ export default function CookieConsent() {
         <div ref={panel} role={policy ? "region" : "dialog"} aria-modal={policy ? undefined : true} aria-labelledby="consent-heading" aria-describedby="consent-description" className="consent-panel rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
           <Cookie className="mb-3 h-7 w-7 text-primary" aria-hidden="true" />
           <h2 id="consent-heading" className="mb-3 text-3xl tracking-normal">{settings ? "Cookie settings" : "Your privacy matters"}</h2>
-          <p id="consent-description" className="text-sm leading-relaxed text-muted-foreground">We use optional analytics cookies to measure visits and behaviour. We also count visits without identifying you; accepting allows us to measure clicks. This helps us improve the site.</p>
+          <p id="consent-description" className="text-sm leading-relaxed text-muted-foreground">We use optional analytics and advertising cookies to measure visits, behaviour and advertising results, and personalise ads. We also count visits without identifying you; accepting analytics allows us to measure clicks. This helps us improve the site and measure our advertising.</p>
           <Link to="/privacy" className="mt-2 inline-block text-sm text-primary underline underline-offset-4">Read our privacy policy</Link>
           {settings && <div className="my-4 space-y-4">
             <div className="flex items-center justify-between gap-4 border-t border-border pt-4"><div><p className="font-medium">Necessary</p><p className="text-sm text-muted-foreground">Essential website operation and your saved choice.</p></div><span className="shrink-0 text-sm text-muted-foreground">Always on</span></div>
             <div className="flex items-center justify-between gap-4"><label htmlFor="analytics-choice" className="text-sm">Analytics, provided by Google Analytics and Lovable</label><Switch id="analytics-choice" checked={!privacySignal && analytics} disabled={privacySignal} onCheckedChange={setAnalytics} /></div>
-            {privacySignal && <p className="text-sm text-muted-foreground">Your browser’s privacy signal applies. Optional analytics are disabled.</p>}
-            <Button className="w-full" onClick={() => save(!privacySignal && analytics)}>Save preferences</Button>
+            <div className="flex items-center justify-between gap-4"><label htmlFor="advertising-choice" className="text-sm">Advertising, provided by Google</label><Switch id="advertising-choice" checked={!privacySignal && advertising} disabled={privacySignal} onCheckedChange={setAdvertising} /></div>
+            {privacySignal && <p className="text-sm text-muted-foreground">Your browser’s privacy signal applies. Optional analytics and advertising are disabled.</p>}
+            <Button className="w-full" onClick={() => save(!privacySignal && analytics, !privacySignal && advertising)}>Save preferences</Button>
           </div>}
           <div className="mt-5 grid grid-cols-2 gap-3"><Button onClick={() => save(false)}>Reject all</Button><Button onClick={() => save(!privacySignal)}>Accept all</Button></div>
           {!settings && <Button variant="link" className="mt-2 w-full" onClick={() => setSettings(true)}>Cookie settings</Button>}

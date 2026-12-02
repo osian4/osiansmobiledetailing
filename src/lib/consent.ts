@@ -126,7 +126,9 @@ export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
   for (const [purpose, choice] of Object.entries(choices) as [Purpose, Choice][]) {
     if (!isPurpose(purpose)) continue;
     try {
-      localStorage.setItem(keyOf(purpose), JSON.stringify({ choice, at: Date.now() }));
+      const previous = JSON.parse(localStorage.getItem(keyOf(purpose)) ?? "null");
+      const at = Date.now();
+      localStorage.setItem(keyOf(purpose), JSON.stringify({ choice, at, noticeVersion: "2026-12-02-gtm", lastAcceptance: choice === "granted" ? { at, noticeVersion: "2026-12-02-gtm" } : previous?.lastAcceptance ?? (previous?.choice === "granted" ? { at: previous.at, noticeVersion: previous.noticeVersion ?? "legacy-analytics" } : null) }));
       // Code from before the per-purpose answers still reads the legacy key, so a refusal reaches it too.
       if (choice === "denied" && localStorage.getItem(LEGACY_KEY) !== null) localStorage.setItem(LEGACY_KEY, "denied");
       delete unsaved[purpose];

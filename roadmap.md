@@ -2,3 +2,4 @@
 - [x] Add Transformations navigation using the existing smooth anchor scrolling.
 - [x] Verify initial images, slider interactions, navigation and page layout.
 - [x] Add supplied Google Analytics tag with a consent banner, privacy page and permanent cookie settings; verify consent on both pages.
+- [ ] Replace the direct Google tag with GTM-5MR24VJK, preserve consent, and verify both pages and withdrawal.
