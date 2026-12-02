@@ -1,3 +1,4 @@
 - [x] Remove visible gallery captions and update active Before/After label colours.
 - [x] Add Transformations navigation using the existing smooth anchor scrolling.
 - [x] Verify initial images, slider interactions, navigation and page layout.
+- [ ] Add supplied Google tag to homepage and booking page with consent controls and verify both pages.
