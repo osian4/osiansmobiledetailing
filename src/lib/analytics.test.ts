@@ -38,7 +38,9 @@ describe("GTM replacement", () => {
     await settle();
     expect(append).toHaveBeenCalledTimes(1);
     expect(append.mock.calls[0]?.[0].src).toBe("https://www.googletagmanager.com/gtm.js?id=GTM-5MR24VJK");
-    expect(window.dataLayer).toContainEqual(expect.objectContaining({ event: "gtm.js" }));
+    expect((window as unknown as { dataLayer?: unknown[] }).dataLayer).toContainEqual(
+      expect.objectContaining({ event: "gtm.js" }),
+    );
   });
   it("unloads executed tags by refreshing when permission is withdrawn", async () => {
     controls.analytics = controls.advertising = true;
