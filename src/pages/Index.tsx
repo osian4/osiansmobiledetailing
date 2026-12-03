@@ -13,10 +13,10 @@ import wheelsBefore from "@/assets/wheels_before.jpg";
 import wheelsAfter from "@/assets/wheels_after.jpg";
 
 const transformations = [
-  { label: "Abarth", before: abarthBefore, after: abarthAfter },
-  { label: "Mercedes", before: mercedesBefore, after: mercedesAfter },
-  { label: "Interior", before: seatsBefore, after: seatsAfter },
-  { label: "Wheels", before: wheelsBefore, after: wheelsAfter },
+  { label: "Abarth", alt: "Mobile car detailing in Telford – Abarth exterior detail", before: abarthBefore, after: abarthAfter },
+  { label: "Mercedes", alt: "Car detailing Telford – Mercedes exterior detail", before: mercedesBefore, after: mercedesAfter },
+  { label: "Interior", alt: "Interior car detailing Telford – seat deep clean", before: seatsBefore, after: seatsAfter },
+  { label: "Wheels", alt: "Mobile detailing Telford – wheel deep clean", before: wheelsBefore, after: wheelsAfter },
 ];
 
 const services = [
@@ -177,7 +177,7 @@ export default function Index() {
       <section id="top" className="relative flex min-h-screen items-center overflow-hidden pt-24">
         <img
           src={heroCar}
-          alt="White widebody Nissan GT-R with green accent lighting"
+          alt="Mobile car detailing in Telford – white Nissan GT-R detailed by Osian's Detailing"
           className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-60"
           width={1920}
           height={1080}
@@ -331,7 +331,7 @@ export default function Index() {
 
         <div className="grid gap-8 sm:grid-cols-2">
           {transformations.map((t) => (
-            <BeforeAfterSlider key={t.label} before={t.before} after={t.after} alt={t.label} />
+            <BeforeAfterSlider key={t.label} before={t.before} after={t.after} alt={t.alt} />
           ))}
         </div>
       </section>
@@ -339,7 +339,7 @@ export default function Index() {
       {/* ABOUT */}
       <section id="about" className="border-y border-border bg-card/30 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
-          <img src={logo} alt="Osian's logo" className="mx-auto w-64 rounded-full lg:w-80" />
+          <img src={logo} alt="Osian's Detailing – mobile car detailing Telford logo" className="mx-auto w-64 rounded-full lg:w-80" />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">About us</p>
             <h2 className="mt-3 font-display text-5xl tracking-tight">Passion in every panel</h2>
