@@ -329,7 +329,7 @@ export default function Index() {
           </p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-2">
+        <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
           {transformations.map((t) => (
             <BeforeAfterSlider key={t.label} before={t.before} after={t.after} alt={t.alt} />
           ))}
