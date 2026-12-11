@@ -5,18 +5,30 @@ import heroCar from "@/assets/hero-gtr.jpg";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import abarthBefore from "@/assets/abarth_before.jpg";
 import abarthAfter from "@/assets/abarth_after.jpg";
-import mercedesBefore from "@/assets/mercedes_before.jpg";
-import mercedesAfter from "@/assets/mercedes_after.jpg";
 import seatsBefore from "@/assets/seats_before.jpg";
 import seatsAfter from "@/assets/seats_after.jpg";
 import wheelsBefore from "@/assets/wheels_before.jpg";
 import wheelsAfter from "@/assets/wheels_after.jpg";
+import gtrInteriorBefore from "@/assets/gtr_interior_before.jpg";
+import gtrInteriorAfter from "@/assets/gtr_interior_after.jpg";
+import rrRearBefore from "@/assets/rr_rear_before.jpg";
+import rrRearAfter from "@/assets/rr_rear_after.jpg";
+import rrWheelBefore from "@/assets/rr_wheel_before.jpg";
+import rrWheelAfter from "@/assets/rr_wheel_after.jpg";
+import rrBootBefore from "@/assets/rr_boot_before.jpg";
+import rrBootAfter from "@/assets/rr_boot_after.jpg";
+import rrInteriorBefore from "@/assets/rr_interior_before.jpg";
+import rrInteriorAfter from "@/assets/rr_interior_after.jpg";
 
 const transformations = [
   { label: "Abarth", alt: "Mobile car detailing in Telford – Abarth exterior detail", before: abarthBefore, after: abarthAfter },
-  { label: "Mercedes", alt: "Car detailing Telford – Mercedes exterior detail", before: mercedesBefore, after: mercedesAfter },
   { label: "Interior", alt: "Interior car detailing Telford – seat deep clean", before: seatsBefore, after: seatsAfter },
   { label: "Wheels", alt: "Mobile detailing Telford – wheel deep clean", before: wheelsBefore, after: wheelsAfter },
+  { label: "GT-R Interior", alt: "Interior car detailing Telford – Nissan GT-R interior clean", before: gtrInteriorBefore, after: gtrInteriorAfter },
+  { label: "Range Rover Rear", alt: "Mobile car detailing Telford – Range Rover exterior wash", before: rrRearBefore, after: rrRearAfter },
+  { label: "Range Rover Wheel", alt: "Mobile detailing Telford – Range Rover wheel clean", before: rrWheelBefore, after: rrWheelAfter },
+  { label: "Range Rover Boot", alt: "Car detailing Telford – Range Rover boot clean", before: rrBootBefore, after: rrBootAfter },
+  { label: "Range Rover Interior", alt: "Interior car detailing Telford – Range Rover interior clean", before: rrInteriorBefore, after: rrInteriorAfter },
 ];
 
 const services = [
@@ -329,7 +341,7 @@ export default function Index() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {transformations.map((t) => (
             <BeforeAfterSlider key={t.label} before={t.before} after={t.after} alt={t.alt} />
           ))}
