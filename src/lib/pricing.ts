@@ -1,16 +1,18 @@
 // Starting prices in pence (integer maths avoids rounding errors).
 export const SERVICE_PRICES: Record<string, number> = {
-  "Interior Detail": 11999,
-  "Signature Detail": 17999,
-  "Exterior Detail": 7999,
+  "Interior Detail": 12000,
+  "Signature Detail": 18000,
+  "Exterior Detail": 8000,
 };
 export const ADD_ON_PRICES: Record<string, number> = {
-  "Paint Decontamination": 4999,
-  "Deep Interior Extraction": 3999,
-  "Engine Bay Refresh": 2999,
+  "Paint Decontamination": 5000,
+  "Deep Interior Extraction": 4000,
+  "Engine Bay Refresh": 3000,
 };
 
-export const formatPounds = (pence: number) => `£${(pence / 100).toFixed(2)}`;
+// Whole pounds show as "£120"; anything with pence keeps two decimals.
+export const formatPounds = (pence: number) =>
+  pence % 100 === 0 ? `£${pence / 100}` : `£${(pence / 100).toFixed(2)}`;
 
 export function estimate(service: string, addOns: string[]) {
   const lines: { name: string; pence: number }[] = [];

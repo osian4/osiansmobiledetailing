@@ -34,7 +34,7 @@ const transformations = [
 const services = [
   {
     title: "Interior Detail",
-    price: "£119.99",
+    price: "£120",
     description:
       "A thorough interior deep clean designed to refresh your vehicle's cabin, removing dirt, dust and built-up grime while leaving all surfaces clean, fresh and well presented.",
     sections: [
@@ -57,7 +57,7 @@ const services = [
   },
   {
     title: "Signature Detail",
-    price: "£179.99",
+    price: "£180",
     description:
       "The complete interior and exterior detail — designed to clean every inch of your car.",
     featured: true,
@@ -99,7 +99,7 @@ const services = [
   },
   {
     title: "Exterior Detail",
-    price: "£79.99",
+    price: "£80",
     description:
       "A comprehensive exterior deep clean focused on safely cleaning and enhancing your vehicle, restoring its shine and leaving it protected with a high-quality finish.",
     sections: [
@@ -298,22 +298,22 @@ export default function Index() {
             {[
               {
                 name: "Paint Decontamination",
-                price: "From £49.99",
+                price: "From £50",
                 body: "Iron fallout remover, Tar remover and Clay towel treatment to safely remove bonded contaminants, leaving the paintwork smooth, clean and ready for protection.",
               },
               {
                 name: "Deep Interior Extraction",
-                price: "From £39.99",
+                price: "From £40",
                 body: "Deep extraction clean of fabric seats, carpets and mats to remove embedded dirt, stains and grime.",
               },
               {
                 name: "Engine Bay Refresh",
-                price: "From £29.99",
+                price: "From £30",
                 body: "Thorough clean of the engine bay to remove dirt, grease and grime, leaving it clean, fresh and professionally presented.",
               },
               {
                 name: "Maintenance Valet",
-                price: "Existing clients only",
+                price: "From £80",
                 body: "A regular upkeep service reserved for customers who have had our Signature Detail, keeping your vehicle clean and fresh between details.",
               },
             ].map((a) => (
@@ -450,7 +450,7 @@ export default function Index() {
               },
               {
                 title: "Maintenance Valet",
-                body: "From £79.99. To qualify for our Maintenance Valet, your vehicle must have had a Full Signature Detail with us previously, and appointments must be kept within a maximum one-month interval from the previous service. This ensures the vehicle remains in a suitable condition for maintenance-level treatment and allows us to consistently achieve the best possible results. The Maintenance Valet is ideal for keeping your vehicle looking its best with regular, professional upkeep, while reducing the need for more frequent full details.",
+                body: "From £80. To qualify for our Maintenance Valet, your vehicle must have had a Full Signature Detail with us previously, and appointments must be kept within a maximum one-month interval from the previous service. This ensures the vehicle remains in a suitable condition for maintenance-level treatment and allows us to consistently achieve the best possible results. The Maintenance Valet is ideal for keeping your vehicle looking its best with regular, professional upkeep, while reducing the need for more frequent full details.",
               },
             ].map((item) => (
               <li

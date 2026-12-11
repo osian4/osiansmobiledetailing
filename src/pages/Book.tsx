@@ -30,9 +30,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { estimate, formatPounds } from "@/lib/pricing";
 
 const SERVICES = [
-  { name: "Interior Detail", price: "From £119.99" },
-  { name: "Signature Detail", price: "From £179.99" },
-  { name: "Exterior Detail", price: "From £79.99" },
+  { name: "Interior Detail", price: "From £120" },
+  { name: "Signature Detail", price: "From £180" },
+  { name: "Exterior Detail", price: "From £80" },
 ] as const;
 const VEHICLE_SIZES = [
   { name: "Hatchback / Coupe", example: "e.g. Fiesta, A-Class" },
@@ -40,9 +40,9 @@ const VEHICLE_SIZES = [
   { name: "SUV / 4x4 / Van", example: "e.g. Range Rover, Q7" },
 ] as const;
 const ADD_ONS = [
-  { name: "Paint Decontamination", price: "From £49.99" },
-  { name: "Deep Interior Extraction", price: "From £39.99" },
-  { name: "Engine Bay Refresh", price: "From £29.99" },
+  { name: "Paint Decontamination", price: "From £50" },
+  { name: "Deep Interior Extraction", price: "From £40" },
+  { name: "Engine Bay Refresh", price: "From £30" },
 ] as const;
 const CONDITION_FLAGS = ["Pet hair", "Heavy mud", "Child seats"] as const;
 const HEAR_ABOUT = ["Instagram", "TikTok", "Facebook", "Flyer / Business Card", "Word of Mouth", "Google"] as const;
