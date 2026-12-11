@@ -341,7 +341,7 @@ export default function Index() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6 lg:[&>*]:col-span-2 lg:[&>*:nth-child(7)]:col-start-2 lg:[&>*:nth-child(8)]:col-start-4">
           {transformations.map((t) => (
             <BeforeAfterSlider key={t.label} before={t.before} after={t.after} alt={t.alt} />
           ))}
