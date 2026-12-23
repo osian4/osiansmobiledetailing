@@ -13,6 +13,17 @@ describe("price estimator", () => {
   it("Exterior Detail alone = £80", () => {
     expect(formatPounds(estimate("Exterior Detail", []).total)).toBe("£80");
   });
+  it("Hatchback / Coupe leaves the price unchanged", () => {
+    const r = estimate("Exterior Detail", [], "Hatchback / Coupe");
+    expect(formatPounds(r.total)).toBe("£80");
+    expect(r.lines).toHaveLength(1);
+  });
+  it("Saloon / Estate adds £10 to the total", () => {
+    expect(formatPounds(estimate("Signature Detail", [], "Saloon / Estate").total)).toBe("£190");
+  });
+  it("SUV / 4x4 / Van adds £30 to the total", () => {
+    expect(formatPounds(estimate("Interior Detail", [], "SUV / 4x4 / Van").total)).toBe("£150");
+  });
   it("nothing selected = £0", () => {
     expect(formatPounds(estimate("", []).total)).toBe("£0");
   });

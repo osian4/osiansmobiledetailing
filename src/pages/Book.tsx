@@ -148,7 +148,7 @@ export default function Book() {
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
-  const quote = estimate(form.service, form.addOns);
+  const quote = estimate(form.service, form.addOns, form.vehicleSize);
 
   const toggleList = (key: "addOns" | "conditionFlags", value: string) =>
     setForm((f) => ({
