@@ -24,6 +24,6 @@ export function estimate(service: string, addOns: string[], vehicleSize = "") {
   if (SERVICE_PRICES[service] !== undefined) lines.push({ name: service, pence: SERVICE_PRICES[service] });
   for (const a of addOns) if (ADD_ON_PRICES[a] !== undefined) lines.push({ name: a, pence: ADD_ON_PRICES[a] });
   const vehicleSurcharge = VEHICLE_SIZE_SURCHARGES[vehicleSize] ?? 0;
-  if (vehicleSurcharge > 0) lines.push({ name: `${vehicleSize} vehicle supplement`, pence: vehicleSurcharge });
+  if (vehicleSurcharge > 0) lines.push({ name: vehicleSize, pence: vehicleSurcharge });
   return { lines, total: lines.reduce((s, l) => s + l.pence, 0) };
 }
